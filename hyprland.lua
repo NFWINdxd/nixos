@@ -8,8 +8,8 @@ hl.monitor({
 })
 hl.monitor({
   output = "HDMI-A-1",
- mode = "3840x1080@240",
-  --mode = "5120x1440@240",
+ --mode = "3840x1080@240",
+  mode = "5120x1440@240",
   position = "3560x0",
   scale = "auto",
 })
@@ -149,7 +149,7 @@ hl.config({
     input = {
         kb_layout  = "se",
         kb_variant = "nodeadkeys",
-sensitivity = "-0.75",
+sensitivity = "-0.70",
 scroll_factor = "2.0",
         touchpad = {
             natural_scroll = true,
