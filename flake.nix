@@ -28,8 +28,7 @@
       specialArgs = {inherit inputs;};
 
       modules = [
-      hermes-agent.nixosModules.default
-        ./config.nix
+             ./config.nix
         inputs.homemanager.nixosModules.default
       ];
     };

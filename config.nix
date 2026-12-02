@@ -118,7 +118,7 @@ nixpkgs.config.allowUnfree = true;
     xppen_4
     thunar
     gimp
-    qbittorrent
+   qbittorrent
     lug-helper
     inputs.nix-citizen.packages.${system}.rsi-launcher
     mullvad-vpn
