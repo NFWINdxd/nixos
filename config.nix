@@ -15,21 +15,19 @@
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
 
- 
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
+  users.users."nfwin" = {
+    isNormalUser = true;
+    description = "nfwin";
+    extraGroups = ["networkmanager" "wheel" "docker"];
+    packages = with pkgs; [];
+    shell = lib.mkForce pkgs.zsh;
+    home = "/home/nfwin";
+  };
 
-users.users."nfwin" = {
-  isNormalUser = true;
-  description = "nfwin";
-  extraGroups = ["networkmanager" "wheel" "docker"];
-  packages = with pkgs; [];
-  shell = lib.mkForce pkgs.zsh;
-  home = "/home/nfwin";
-}; 
-
-nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = true;
 
   programs.hyprland = {
     enable = true;
@@ -40,25 +38,12 @@ nixpkgs.config.allowUnfree = true;
   programs.zsh.enable = true;
   virtualisation.docker.enable = true;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true; 
-    };
+    localNetworkGameTransfers.openFirewall = true;
+  };
 
   xdg = {
     portal = {
@@ -78,7 +63,7 @@ nixpkgs.config.allowUnfree = true;
     enable = true;
     pulse.enable = true;
     alsa.enable = true;
-     alsa.support32Bit = true;
+    alsa.support32Bit = true;
     wireplumber.enable = true;
   };
 
@@ -118,7 +103,7 @@ nixpkgs.config.allowUnfree = true;
     xppen_4
     thunar
     gimp
-   qbittorrent
+    qbittorrent
     lug-helper
     mullvad-vpn
     prismlauncher
@@ -149,7 +134,7 @@ nixpkgs.config.allowUnfree = true;
 
   environment.sessionVariables.EDITOR = "nvim";
 
-   nixpkgs.config.permittedInsecurePackages = [
+  nixpkgs.config.permittedInsecurePackages = [
     "electron-40.10.5"
   ];
 
@@ -162,10 +147,6 @@ nixpkgs.config.allowUnfree = true;
     extraSpecialArgs = {inherit inputs;};
     users.nfwin = {imports = [./home.nix];};
   };
-
-
-
-
 
   systemd.network.wait-online.enable = false;
   boot.initrd.systemd.network.wait-online.enable = false;

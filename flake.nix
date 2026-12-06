@@ -28,7 +28,7 @@
       specialArgs = {inherit inputs;};
 
       modules = [
-             ./config.nix
+        ./config.nix
         inputs.homemanager.nixosModules.default
       ];
     };

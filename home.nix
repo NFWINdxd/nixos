@@ -23,30 +23,27 @@
       enable = true;
       gateway.enable = true;
       settings = {
+        model = {
+          provider = "custom";
+          base_url = "http://127.0.0.1:11434/v1";
+          default = "deepseek-v4-9b";
+          context-length = 65536;
 
-      model = {
-
- provider = "custom";
-      base_url = "http://127.0.0.1:11434/v1";
-      default = "deepseek-v4-9b";
-      context-length = 65536;
-
-
-display = {
-          compact = true;
-          personality = "uwu";
-        };
-        memory = {
-          memory_enabled = true;
-          user_profile_enabled = true;
-        };
-        toolsets = [ "all" ];
-        terminal = {
-          backend = "local";
-          time.out = 180;
+          display = {
+            compact = true;
+            personality = "uwu";
+          };
+          memory = {
+            memory_enabled = true;
+            user_profile_enabled = true;
+          };
+          toolsets = ["all"];
+          terminal = {
+            backend = "local";
+            time.out = 180;
+          };
         };
       };
-    };
     };
 
     programs.zsh = {
