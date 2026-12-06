@@ -120,7 +120,6 @@ nixpkgs.config.allowUnfree = true;
     gimp
    qbittorrent
     lug-helper
-    inputs.nix-citizen.packages.${system}.rsi-launcher
     mullvad-vpn
     prismlauncher
     wireshark
@@ -140,8 +139,8 @@ nixpkgs.config.allowUnfree = true;
     ffmpeg
     moonlight-qt
     protonplus
-
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.nix-citizen.packages.${system}.rsi-launcher
 
     (tesseract.override {
       enableLanguages = ["eng" "jpn" "rus" "swe"];
