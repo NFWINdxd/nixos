@@ -124,6 +124,7 @@
     ffmpeg
     moonlight-qt
     protonplus
+    mapscii
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.nix-citizen.packages.${system}.rsi-launcher
 

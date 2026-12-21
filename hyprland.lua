@@ -149,7 +149,7 @@ hl.config({
     input = {
         kb_layout  = "se",
         kb_variant = "nodeadkeys",
-sensitivity = "-0.70",
+sensitivity = "-0.75",
 scroll_factor = "2.0",
         touchpad = {
             natural_scroll = true,
