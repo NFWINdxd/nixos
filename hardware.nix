@@ -9,6 +9,7 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
+
   boot = {
  loader = {
  efi.canTouchEfiVariables = true;
@@ -19,6 +20,7 @@ efiSupport = true;
 };
 };
 
+
   initrd.availableKernelModules = ["nvme" "xhci_pci" "usb_storage" "usbhid" "sd_mod"];
   initrd.kernelModules = [];
   kernelModules = ["kvm-amd uinput"];
@@ -26,12 +28,13 @@ efiSupport = true;
 
 };
 
-  fileSystems."/" = {
+ fileSystems."/" = {
     device = "/dev/disk/by-uuid/dd936dea-ebbe-40c3-a63a-14c1db95a687";
     fsType = "ext4";
   };
 
-  fileSystems."/steamdisk" = {
+
+fileSystems."/steamdisk" = {
     device = "/dev/disk/by-uuid/88f58c81-d752-47d0-930d-91987db743ca";
     fsType = "ext4";
     options = [
