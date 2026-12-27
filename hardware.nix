@@ -9,10 +9,22 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "usb_storage" "usbhid" "sd_mod"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd uinput"];
-  boot.extraModulePackages = [];
+  boot = {
+ loader = {
+ efi.canTouchEfiVariables = true;
+grub = {
+enable = true;
+device = "nodev";
+efiSupport = true;
+};
+};
+
+  initrd.availableKernelModules = ["nvme" "xhci_pci" "usb_storage" "usbhid" "sd_mod"];
+  initrd.kernelModules = [];
+  kernelModules = ["kvm-amd uinput"];
+
+
+};
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/dd936dea-ebbe-40c3-a63a-14c1db95a687";
@@ -41,6 +53,11 @@
       size = 64 * 1024;
     }
   ];
+
+
+
+
+
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

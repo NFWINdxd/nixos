@@ -10,8 +10,6 @@
     ./network.nix
     ./locale.nix
   ];
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
 
@@ -125,6 +123,8 @@
     moonlight-qt
     protonplus
     mapscii
+    samloader-rs
+    android-tools
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.nix-citizen.packages.${system}.rsi-launcher
 
