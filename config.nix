@@ -36,8 +36,9 @@
   programs.zsh.enable = true;
   virtualisation.docker.enable = true;
 
-  programs.steam = {
+  programs.steam = { 
     enable = true;
+     package = pkgs.steamWithMillennium;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;

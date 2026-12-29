@@ -238,14 +238,10 @@ local function mkScreenshotBind(core)
 end
 
 for key, cmd in pairs({
-    -- manual select
     ["Print"] = mkScreenshotBind("--freeze copysave area"),
-    -- current screen
     ["SHIFT + Print"] = mkScreenshotBind("copysave output"),
-    -- all screens
     ["CTRL + Print"] = mkScreenshotBind("copysave screen"),
 
-    -- copy text using ocr (using '-' to stream to stdout)
     [mainMod .. " + O"] = "sh -c 'GRIMBLAST_HIDE_CURSOR=1 grimblast --freeze save area - | tesseract - - | wl-copy'"
 }) do
     hl.bind(key, hl.dsp.exec_cmd(cmd))
